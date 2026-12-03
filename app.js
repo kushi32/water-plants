@@ -68,3 +68,9 @@ document.getElementById('addBtn').onclick = () => {
 
 render();
 setInterval(render, 60 * 1000);
+const today = new Date().toDateString();
+if (d <= 0 && p.notifiedOn !== today) {
+   new Notification('Water My Plants', { body: p.name + ' needs water! 💧' });
+   p.notifiedOn = today;
+   save();
+    }
