@@ -1,0 +1,22 @@
+body { font-family: "Segoe UI", sans-serif; background: #f1f8f1; margin: 0; padding: 20px; }
+h1 { color: #2e7d32; margin-top: 0; }
+
+.add { display: flex; gap: 6px; align-items: center; margin-bottom: 16px; }
+#name { flex: 1; }
+#every { width: 50px; }
+input { padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+
+button { padding: 8px 10px; border: none; border-radius: 6px; background: #43a047; color: white; cursor: pointer; }
+button:hover { background: #2e7d32; }
+
+.card { background: white; border-radius: 10px; padding: 12px; margin-bottom: 10px;
+        display: grid; grid-template-columns: 1fr auto auto; gap: 4px 8px; align-items: center;
+        border-left: 6px solid #43a047; }
+.card.due { border-left-color: #e53935; }
+.name { font-weight: bold; font-size: 18px; grid-column: 1; }
+.status { grid-column: 1; grid-row: 2; color: #555; }
+.last { grid-column: 1; grid-row: 3; color: #888; font-size; 13px; }
+.card.due .status { color: #e53935; font-weight: bold; }
+.card button { grid-row: 1 / span 3; }
+.del { background: #eee; color: #333; }
+.del:hover { background: #ddd; }
