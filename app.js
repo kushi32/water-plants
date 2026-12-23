@@ -37,7 +37,7 @@ function render() {
     else if (d === 0) status.textContent = 'Water today!';
     else status.textContent = 'Next water in ' + d + ' day(s)';
     
-    lastText = document.createElement('div');
+    const lastText = document.createElement('div');
     lastText.className = 'last';
     lastText.textContent = 'Last watered: ' + new Date(p.last).toLocaleDateString('en-SG', { day: 'numeric', month: 'short' });
 
@@ -52,6 +52,16 @@ function render() {
 
     card.append(name, status, lastText, water, del);
     list.append(card);
+
+    // Notify once per plant per day when watering is due.
+    const today = new Date().toDateString();
+    if (d <= 0 && p.notifiedOn !== today) {
+      if (Notification.permission === 'granted') {
+        new Notification('Water My Plants', { body: p.name + ' needs water! 💧' });
+      }
+      p.notifiedOn = today;
+      save();
+    }
   }
 }
 
@@ -66,11 +76,6 @@ document.getElementById('addBtn').onclick = () => {
   render();
 };
 
+if (Notification.permission === 'default') Notification.requestPermission();
 render();
 setInterval(render, 60 * 1000);
-const today = new Date().toDateString();
-if (d <= 0 && p.notifiedOn !== today) {
-   new Notification('Water My Plants', { body: p.name + ' needs water! 💧' });
-   p.notifiedOn = today;
-   save();
-    }
