@@ -2,6 +2,8 @@
 
 A small Electron desktop app that tracks when each of your plants needs watering, so none of them quietly die on your desk.
 
+![Water My Plants screenshot](assets/image-0215dd09.png)
+
 ## Features
 
 - Add a plant with its watering interval (e.g. every 3 days)
