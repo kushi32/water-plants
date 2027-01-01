@@ -49,3 +49,9 @@ npm start
 - [ ] per-plant photos
 
 </details>
+
+## what i learned
+
+- electron lets a plain html/css/javascript page run as a desktop app, with `main.js` as the shell and the ui staying framework-free
+- `localstorage` is enough to persist the plant list between launches for a small single-user app
+- sorting plants by urgency (most overdue first) makes the list useful at a glance, without needing a dashboard
